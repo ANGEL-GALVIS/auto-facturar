@@ -181,20 +181,20 @@ a{color:inherit}
 .tg button[aria-pressed=true]{background:var(--noche);color:#f6f2e9}
 .planes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
 .plan{background:var(--papel);border:1px solid var(--linea);border-radius:6px;padding:28px;display:flex;flex-direction:column}
-.plan.top{background:var(--noche);color:#f6f2e9;border-color:var(--noche);box-shadow:0 0 0 2px var(--oro)}
+.plan.destacado{background:var(--noche);color:#f6f2e9;border-color:var(--noche);box-shadow:0 0 0 2px var(--oro)}
 .plan .para{color:var(--gris);font-size:16px;margin-top:6px;min-height:52px}
-.plan.top .para{color:#b9bfd0}
+.plan.destacado .para{color:#b9bfd0}
 .precio{margin:20px 0 6px;padding:16px 0;border-block:1px solid var(--linea)}
-.plan.top .precio{border-color:#2c3654}
+.plan.destacado .precio{border-color:#2c3654}
 .precio small{display:block;font-size:14px;color:var(--gris)}
-.plan.top .precio small{color:#8f97ad}
+.plan.destacado .precio small{color:#8f97ad}
 .precio b{font-family:Constantia,'Crimson Pro',Georgia,serif;font-weight:400;font-size:clamp(34px,3.6vw,44px);white-space:nowrap}
 .precio em{font-style:normal;color:var(--gris);font-size:16px}
 .plan ul{list-style:none;padding:0;margin:10px 0 0}
 .plan li{padding:9px 0 9px 26px;border-bottom:1px solid var(--linea);position:relative;font-size:16px}
-.plan.top li{border-color:#2c3654}
+.plan.destacado li{border-color:#2c3654}
 .plan li::before{content:'✓';position:absolute;left:0;color:var(--orot);font-weight:700}
-.plan.top li::before{color:var(--oro2)}
+.plan.destacado li::before{color:var(--oro2)}
 .etiq{align-self:flex-start;font-size:13px;font-weight:700;background:var(--oro);color:#16120a;border-radius:999px;padding:3px 10px;margin-bottom:10px}
 .extras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
 .extras div{border-left:2px solid var(--oro);padding-left:14px;font-size:15px;color:var(--gris)}
@@ -211,7 +211,7 @@ a{color:inherit}
 
 .plan .cotizar{justify-content:center;margin-top:auto}
 .plan ul{margin-bottom:22px}
-.plan.top .cotizar{background:var(--oro);color:#16120a}
+.plan.destacado .cotizar{background:var(--oro);color:#16120a}
 /* Preguntas */
 .faq{margin-top:30px;max-width:820px;border-top:1px solid var(--linea)}
 .faq details{border-bottom:1px solid var(--linea)}
@@ -267,7 +267,7 @@ a{color:inherit}
 .quien{margin-top:12px;font-size:15px;color:var(--gris);max-width:90ch}
 .quien b{color:var(--tinta)}
 .cfg{display:inline-block;font-style:normal;font-size:12px;font-weight:600;line-height:1.4;padding:1px 7px;border-radius:999px;border:1px solid var(--oro);color:var(--orot);white-space:nowrap;vertical-align:1px}
-.plan.top .cfg{color:var(--oro2)}
+.plan.destacado .cfg{color:var(--oro2)}
 .extras .ad{grid-column:1/-1}
 .extras ul{list-style:none;padding:0;margin:6px 0;max-width:720px}
 .extras li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--linea)}
@@ -466,7 +466,7 @@ body{font-size:16px}
   <p class="prueba"><b>Primero pruébelo: el piloto no tiene costo.</b> Probamos con unos pocos casos suyos y la instalación se paga solo si decide continuar.</p>
   <div class="tg" role="group" aria-label="Tipo de cliente"><button type="button" data-i="0" aria-pressed="true">IPS · 2 equipos</button><button type="button" data-i="1" aria-pressed="false">Independiente · 1 equipo</button></div>
   <p class="quien"><span data-tipo="0">Precios para <b>IPS</b>: instituciones prestadoras de salud, hasta 2 equipos.</span><span data-tipo="1" hidden>Precios para <b>independiente</b>: persona que factura por su cuenta, 1 equipo. No aplica a equipos de una IPS.</span></p>
-  <div class="planes"><div class="plan" data-plan="Esencial"><h3>Esencial</h3><p class="para">Facturación y soportes completos para el día a día.</p><div class="precio"><small>IPS · hasta 2 equipos</small><b>$600.000</b> <em>/ mes</em></div><ul><li>Facturación en Sisma Salud</li><li>Soportes por factura</li><li>Portal de la EPS y ADRES</li><li>Validación de historia clínica</li><li>Resultados de prestadores externos para facturar <em class="cfg">a configurar</em></li></ul><a class="btn cotizar" data-plan="Esencial" href="https://wa.me/573017673666?text=Hola%2C%20quiero%20cotizar%20el%20plan%20Esencial%20de%20AutoFacturar%20para%20una%20IPS" target="_blank" rel="noopener">Cotizar Esencial</a></div><div class="plan top" data-plan="Profesional"><span class="etiq">Recomendado</span><h3>Profesional</h3><p class="para">Además, consigue las autorizaciones por usted.</p><div class="precio"><small>IPS · hasta 2 equipos</small><b>$950.000</b> <em>/ mes</em></div><ul><li>Todo lo del plan Esencial</li><li>Búsqueda de autorizaciones en el portal</li><li>Creación de casos en el portal de la EPS</li><li>Ingreso de pacientes de laboratorio</li></ul><a class="btn cotizar" data-plan="Profesional" href="https://wa.me/573017673666?text=Hola%2C%20quiero%20cotizar%20el%20plan%20Profesional%20de%20AutoFacturar%20para%20una%20IPS" target="_blank" rel="noopener">Cotizar Profesional</a></div><div class="plan" data-plan="Integral"><h3>Integral</h3><p class="para">Para IPS con prestadores externos o contratos globales.</p><div class="precio"><small>IPS · hasta 2 equipos</small><b>$1.500.000</b> <em>/ mes</em></div><ul><li>Todo lo del plan Profesional</li><li>Ingreso en Sisma de procedimientos de prestadores externos <em class="cfg">a configurar</em></li><li>Cierre de ingresos PGP / PAMI <em class="cfg">a configurar</em></li><li>RIPS, XML y CUV por factura <em class="cfg">a configurar</em></li></ul><a class="btn cotizar" data-plan="Integral" href="https://wa.me/573017673666?text=Hola%2C%20quiero%20cotizar%20el%20plan%20Integral%20de%20AutoFacturar%20para%20una%20IPS" target="_blank" rel="noopener">Cotizar Integral</a></div></div>
+  <div class="planes"><div class="plan" data-plan="Esencial"><h3>Esencial</h3><p class="para">Facturación y soportes completos para el día a día.</p><div class="precio"><small>IPS · hasta 2 equipos</small><b>$600.000</b> <em>/ mes</em></div><ul><li>Facturación en Sisma Salud</li><li>Soportes por factura</li><li>Portal de la EPS y ADRES</li><li>Validación de historia clínica</li><li>Resultados de prestadores externos para facturar <em class="cfg">a configurar</em></li></ul><a class="btn cotizar" data-plan="Esencial" href="https://wa.me/573017673666?text=Hola%2C%20quiero%20cotizar%20el%20plan%20Esencial%20de%20AutoFacturar%20para%20una%20IPS" target="_blank" rel="noopener">Cotizar Esencial</a></div><div class="plan destacado" data-plan="Profesional"><span class="etiq">Recomendado</span><h3>Profesional</h3><p class="para">Además, consigue las autorizaciones por usted.</p><div class="precio"><small>IPS · hasta 2 equipos</small><b>$950.000</b> <em>/ mes</em></div><ul><li>Todo lo del plan Esencial</li><li>Búsqueda de autorizaciones en el portal</li><li>Creación de casos en el portal de la EPS</li><li>Ingreso de pacientes de laboratorio</li></ul><a class="btn cotizar" data-plan="Profesional" href="https://wa.me/573017673666?text=Hola%2C%20quiero%20cotizar%20el%20plan%20Profesional%20de%20AutoFacturar%20para%20una%20IPS" target="_blank" rel="noopener">Cotizar Profesional</a></div><div class="plan" data-plan="Integral"><h3>Integral</h3><p class="para">Para IPS con prestadores externos o contratos globales.</p><div class="precio"><small>IPS · hasta 2 equipos</small><b>$1.500.000</b> <em>/ mes</em></div><ul><li>Todo lo del plan Profesional</li><li>Ingreso en Sisma de procedimientos de prestadores externos <em class="cfg">a configurar</em></li><li>Cierre de ingresos PGP / PAMI <em class="cfg">a configurar</em></li><li>RIPS, XML y CUV por factura <em class="cfg">a configurar</em></li></ul><a class="btn cotizar" data-plan="Integral" href="https://wa.me/573017673666?text=Hola%2C%20quiero%20cotizar%20el%20plan%20Integral%20de%20AutoFacturar%20para%20una%20IPS" target="_blank" rel="noopener">Cotizar Integral</a></div></div>
   <div class="extras">
     <div><b>Instalación e inducción, una vez</b><span data-tipo="0">IPS $650.000.</span><span data-tipo="1" hidden>Independiente $100.000.</span> Un solo pago; no se cobra por probar en el piloto.</div>
     <div><b>Equipo adicional</b>$100.000 al mes por cada licencia extra.</div>
