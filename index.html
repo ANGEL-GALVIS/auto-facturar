@@ -281,6 +281,14 @@ a{color:inherit}
 .mail{text-decoration:none;color:inherit}
 .mail:hover{text-decoration:underline}
 
+/* Video */
+.video{margin:40px auto 0;max-width:360px;text-align:center}
+.video video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#0b1020;border:1px solid rgba(201,164,92,.35);border-radius:14px}
+.video button{font:inherit;cursor:pointer;margin-top:12px;min-height:48px;padding:0 26px;border-radius:999px;border:1.5px solid var(--oro);background:var(--oro);color:#16120a;font-weight:600}
+.video button:focus-visible{outline:3px solid var(--oro2);outline-offset:2px}
+.video-cta{display:block;margin-top:14px;color:var(--oro2);font-weight:600}
+.video figcaption{margin-top:6px;font-size:13px;color:#8f97ad}
+
 @media(max-width:980px){
 .top nav{display:none}
 .portada .in,.reto .in{grid-template-columns:1fr}
@@ -383,7 +391,7 @@ body{font-size:16px}
   <div class="vs">
     <div class="barras">
       <h3>Una factura: persona contra bot</h3>
-      <div class="bar persona"><div class="q">Una persona<small>a mano</small></div><div class="t"><i style="width:100%"></i></div><div class="v">5 a 7 min</div></div>
+      <div class="bar persona"><div class="q">Una persona<small>proceso manual</small></div><div class="t"><i style="width:100%"></i></div><div class="v">5 a 7 min</div></div>
       <div class="bar bot"><div class="q">AutoFacturar<small>medido</small></div><div class="t"><i style="width:21%"></i></div><div class="v">1 min 15 s</div></div>
       <h3 style="margin-top:28px">2.100 facturas</h3>
       <div class="bar persona"><div class="q">Una persona<small>a 6 min cada una</small></div><div class="t"><i style="width:100%"></i></div><div class="v">210 h</div></div>
@@ -403,7 +411,7 @@ body{font-size:16px}
 <section class="band reto" id="reto"><div class="in">
   <div>
     <div class="sobre">El reto</div>
-    <h2>Facturar a mano consume el día y deja pasar errores.</h2>
+    <h2>La facturación manual consume el día y deja pasar errores.</h2>
     <p class="lead">El equipo de facturación repite las mismas pantallas cientos de veces. Cada paso manual retrasa la radicación y abre la puerta a rechazos y glosas.</p>
     <div class="calc">
       <h3>Haga la cuenta con su IPS</h3>
@@ -411,7 +419,7 @@ body{font-size:16px}
         <div><label for="c-fact">Facturas al mes</label><input id="c-fact" type="number" min="0" step="10" value="500" inputmode="numeric">
           <input id="r-fact" type="range" min="50" max="5000" step="50" value="500" aria-label="Deslizar facturas al mes">
           <div class="topes"><span>50</span><span>5.000</span></div></div>
-        <div><label for="c-min">Minutos por factura (a mano)</label><input id="c-min" type="number" min="0" step="1" value="6" inputmode="numeric">
+        <div><label for="c-min">Minutos por factura (proceso manual)</label><input id="c-min" type="number" min="0" step="1" value="6" inputmode="numeric">
           <input id="r-min" type="range" min="1" max="20" step="1" value="6" aria-label="Deslizar minutos por factura">
           <div class="topes"><span>1 min</span><span>20 min</span></div></div>
       </div>
@@ -425,13 +433,14 @@ body{font-size:16px}
       <p class="fuente">El tiempo de AutoFacturar usa la mediana medida de 1 min 15 s por factura. Es una estimación: depende del portal y de su operación.</p>
     </div>
   </div>
-  <div><div class="fila"><b>1</b><div><strong>Buscar cada autorización</strong><p>Entrar al portal de la EPS, ubicar al paciente y copiar el número a mano.</p></div></div><div class="fila"><b>2</b><div><strong>Revisar antes de egresar</strong><p>Confirmar que la historia clínica y los resultados realmente existen.</p></div></div><div class="fila"><b>3</b><div><strong>Egresar y facturar</strong><p>Repetir las mismas pantallas, estudio por estudio, durante toda la jornada.</p></div></div><div class="fila"><b>4</b><div><strong>Reunir los soportes</strong><p>Descargar, nombrar, unir y archivar cada PDF en la carpeta correcta.</p></div></div><div class="fila"><b>5</b><div><strong>Descubrir el error tarde</strong><p>Un dato que no coincide aparece cuando la factura ya fue rechazada o glosada.</p></div></div></div>
+  <div><div class="fila"><b>1</b><div><strong>Buscar cada autorización</strong><p>Entrar al portal de la EPS, ubicar al paciente y copiar el número manualmente.</p></div></div><div class="fila"><b>2</b><div><strong>Revisar antes de egresar</strong><p>Confirmar que la historia clínica y los resultados realmente existen.</p></div></div><div class="fila"><b>3</b><div><strong>Egresar y facturar</strong><p>Repetir las mismas pantallas, estudio por estudio, durante toda la jornada.</p></div></div><div class="fila"><b>4</b><div><strong>Reunir los soportes</strong><p>Descargar, nombrar, unir y archivar cada PDF en la carpeta correcta.</p></div></div><div class="fila"><b>5</b><div><strong>Descubrir el error tarde</strong><p>Un dato que no coincide aparece cuando la factura ya fue rechazada o glosada.</p></div></div></div>
 </div></section>
 
 <section class="band n"><div class="in">
   <div class="sobre">La solución</div>
   <h2>Un flujo continuo, supervisado desde una sola pantalla.</h2>
   <ol class="flujo"><li><h3>Importa</h3><p>Carga el lote de pacientes desde Excel o desde el informe de Sisma, sin duplicar filas.</p></li><li><h3>Autoriza</h3><p>Busca en el portal el número de autorización y lo escribe en el lote.</p></li><li><h3>Valida</h3><p>Revisa historia clínica, resultados y datos del paciente antes de tocar la factura.</p></li><li><h3>Factura</h3><p>Completa datos básicos, da egreso y guarda el PDF de la factura.</p></li><li><h3>Soporta</h3><p>Reúne los soportes de cada factura y deja la carpeta lista para entregar.</p></li></ol>
+  <figure class="video"><video id="video" src="AutoFacturar_video.mp4" poster="video.jpg" controls muted playsinline preload="metadata" width="1080" height="1920" aria-label="Video: los cinco pasos de AutoFacturar, con datos de ejemplo"></video><button type="button" id="video-sonido">Activar sonido</button><a class="video-cta wa-demo" href="https://wa.me/573017673666?text=Hola%2C%20quiero%20una%20demostraci%C3%B3n%20de%20AutoFacturar" target="_blank" rel="noopener">Quiero verlo con mi IPS</a><figcaption>Video con casos y números de ejemplo.</figcaption></figure>
   <div class="chips"><b>Lo que recibe</b><span class="chip">Factura en PDF</span><span class="chip">Historia clínica / resultado</span><span class="chip">Soportes de la EPS</span><span class="chip">Carpeta por factura</span><span class="chip">Reporte en Excel</span></div>
 </div></section>
 
@@ -456,7 +465,7 @@ body{font-size:16px}
 <section class="band" style="background:var(--papel)"><div class="in">
   <div class="sobre">Por qué cambiar</div>
   <h2>Su equipo deja de digitar y empieza a controlar.</h2>
-  <div class="cmp"><div class="r cab"><div></div><div>Hoy, a mano</div><div>Con AutoFacturar</div></div><div class="r"><div class="k1">Autorizaciones</div><div class="antes">Se buscan una por una y se copian a mano.</div><div class="con">Se consultan en el portal y quedan en el lote.</div></div><div class="r"><div class="k1">Revisión previa</div><div class="antes">Depende de la memoria y la prisa de cada persona.</div><div class="con">Las mismas reglas se aplican a todos los casos.</div></div><div class="r"><div class="k1">Egreso y factura</div><div class="antes">Las mismas pantallas, estudio por estudio.</div><div class="con">El sistema recorre el lote mientras usted supervisa.</div></div><div class="r"><div class="k1">Soportes</div><div class="antes">Descargas sueltas, nombres distintos, archivos perdidos.</div><div class="con">Una carpeta por factura con todos sus PDF, siempre con el mismo orden.</div></div><div class="r"><div class="k1">Seguimiento</div><div class="antes">Preguntar quién hizo qué y en qué va.</div><div class="con">Estado y motivo de cada caso en pantalla y en Excel.</div></div></div>
+  <div class="cmp"><div class="r cab"><div></div><div>Hoy, en forma manual</div><div>Con AutoFacturar</div></div><div class="r"><div class="k1">Autorizaciones</div><div class="antes">Se buscan una por una y se copian manualmente.</div><div class="con">Se consultan en el portal y quedan en el lote.</div></div><div class="r"><div class="k1">Revisión previa</div><div class="antes">Depende de la memoria y la prisa de cada persona.</div><div class="con">Las mismas reglas se aplican a todos los casos.</div></div><div class="r"><div class="k1">Egreso y factura</div><div class="antes">Las mismas pantallas, estudio por estudio.</div><div class="con">El sistema recorre el lote mientras usted supervisa.</div></div><div class="r"><div class="k1">Soportes</div><div class="antes">Descargas sueltas, nombres distintos, archivos perdidos.</div><div class="con">Una carpeta por factura con todos sus PDF, siempre con el mismo orden.</div></div><div class="r"><div class="k1">Seguimiento</div><div class="antes">Preguntar quién hizo qué y en qué va.</div><div class="con">Estado y motivo de cada caso en pantalla y en Excel.</div></div></div>
   <p class="remate">Menos pantallas repetidas. Más tiempo para radicar bien y a tiempo.</p>
 </div></section>
 
@@ -522,8 +531,8 @@ body{font-size:16px}
     out.textContent = fmt(h);
     $('#c-bot').textContent = fmt(hb);
     $('#c-libre').textContent = fmt(Math.max(0, h - hb));
-    dias.textContent = 'A mano son unas ' + (h / 8).toLocaleString('es-CO', { maximumFractionDigits: 1 }) +
-      ' jornadas de 8 horas al mes digitando lo mismo. El bot lo hace mientras su equipo supervisa.';
+    dias.textContent = 'En forma manual, este proceso exige cerca de ' + (h / 8).toLocaleString('es-CO', { maximumFractionDigits: 1 }) +
+      ' jornadas de 8 horas al mes. Con AutoFacturar, su equipo pasa de digitar a supervisar.';
   };
   // El volumen solo va en el mensaje si el visitante lo puso: el 500 inicial es un ejemplo
   let volumen = 0;
@@ -560,6 +569,23 @@ body{font-size:16px}
     interes.value = a.dataset.plan;
     mensajes();
   }));
+  // Video: corre sin sonido cuando está a la vista; el botón lo activa desde el comienzo
+  const v = $('#video'), sonido = $('#video-sonido');
+  let detenido = false, propio = false;
+  const rotulo = () => { sonido.textContent = v.muted ? 'Activar sonido' : 'Silenciar'; };
+  v.addEventListener('volumechange', rotulo);
+  sonido.addEventListener('click', () => {
+    v.muted = !v.muted;
+    if (!v.muted) { v.currentTime = 0; v.play(); }
+  });
+  v.addEventListener('pause', () => { if (!propio) detenido = true; propio = false; });
+  v.addEventListener('play', () => { detenido = false; });
+  new IntersectionObserver((e) => {
+    const aLaVista = e[e.length - 1].isIntersecting;
+    if (!aLaVista && !v.paused) { propio = true; v.pause(); }
+    else if (aLaVista && !detenido && !matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
+  }, { threshold: 0.5 }).observe(v);
+  rotulo();
   // Filtros del Monitor de ejemplo
   const filtros = document.querySelectorAll('.kpis button');
   filtros.forEach((b) => b.addEventListener('click', () => {
